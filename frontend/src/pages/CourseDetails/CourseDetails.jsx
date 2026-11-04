@@ -89,7 +89,7 @@ export default function CourseDetails() {
           <>
             <header className="course-detail-hero">
               <div className="course-detail-copy">
-                <p className="course-detail-kicker">{t('course.kicker')}</p>
+                <p className="course-detail-kicker about-eyebrow-line">{t('course.kicker')}</p>
                 <h1>{title}</h1>
                 {description ? <p className="course-detail-lead">{description}</p> : null}
               </div>

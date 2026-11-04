@@ -81,7 +81,7 @@ export default function Lessons({
 
             return (
               <article
-                className="home-lessons__card"
+                className="home-lessons__card about-hover-lift"
                 key={lesson.id}
               >
                 {image ? (

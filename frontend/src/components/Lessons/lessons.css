@@ -133,13 +133,13 @@
 
 @media (hover: hover) and (pointer: fine) {
   .home-lessons__card:not(:first-child):hover {
-    transform: translateY(-4px);
+    transform: none;
     border-color: var(--color-accent);
     box-shadow: var(--shadow-elevated);
   }
 
   .home-lessons__card:first-child:hover {
-    transform: translateY(-3px);
+    transform: none;
   }
 }
 

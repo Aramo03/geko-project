@@ -157,7 +157,7 @@
   font: inherit;
   font-size: 0.9rem;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 750ms ease, box-shadow 750ms ease;
 }
 
 .contact-form textarea {
@@ -190,7 +190,7 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 800ms ease;
 }
 
 .contact-form button[type='submit']:hover:not(:disabled) {

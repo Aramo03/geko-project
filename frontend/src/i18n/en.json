@@ -48,7 +48,7 @@
     },
     "statsTitle": "GEKO in numbers",
     "stats": {
-      "students": { "number": "500+", "label": "Enrolled Students" },
+      "students": { "number": "500+", "label": "Registered Students" },
       "courses": { "number": "20+", "label": "Innovative Courses" },
       "educators": { "number": "15+", "label": "Expert Educators" },
       "trust": { "number": "10+", "label": "Years of Trust" }
@@ -144,7 +144,7 @@
     "heroKicker": "GEKO Education",
     "heroTitle": "GEKO",
     "heroText": "Practical pathways for modern technical sciences and analytics",
-    "heroCta": "Enroll now",
+    "heroCta": "Register now",
     "legacy": {
       "kicker": "Our Legacy",
       "title": "About GEKO Educational Center",
@@ -212,7 +212,7 @@
       "1": {
         "tag": "Full stack",
         "description": "From HTML and CSS to Django, deployment, and AI-assisted development.",
-        "students": "Open enrollment"
+        "students": "Registration open"
       }
     }
   },
@@ -224,7 +224,7 @@
   },
   "header": {
     "followUs": "Follow us:",
-    "enrollNow": "Enroll Now",
+    "registerNow": "Register Now",
     "selectLanguage": "Select language",
     "toggleMenu": "Toggle menu",
     "logoAlt": "GEKO logo"

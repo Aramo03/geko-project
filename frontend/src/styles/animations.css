@@ -20,7 +20,7 @@
 
 .animate-rise-in,
 .ui-rise-in {
-  animation: rise-in 520ms both var(--ease-smooth);
+  animation: rise-in 1050ms both var(--ease-smooth);
 }
 
 .animate-rise-in-delay-1 {
@@ -40,36 +40,111 @@
 }
 
 .animate-media-in {
-  animation: media-fade-in 400ms ease both;
+  animation: media-fade-in 900ms ease both;
 }
 
-.about-hover-lift {
+.about-hover-lift,
+.about-hover-lift-sm,
+.about-hover-lift-xs {
   transition:
-    transform var(--duration-normal) var(--ease-smooth),
-    box-shadow var(--duration-normal) ease,
-    border-color var(--duration-fast) ease,
-    background-color var(--duration-fast) ease,
-    color var(--duration-fast) ease;
+    translate 900ms cubic-bezier(0.16, 0.7, 0.2, 1),
+    scale 900ms cubic-bezier(0.16, 0.7, 0.2, 1),
+    box-shadow 900ms ease,
+    border-color 700ms ease,
+    background-color 700ms ease,
+    color 700ms ease;
 }
 
 .about-hover-lift:hover {
-  transform: translateY(-6px);
+  transform: none;
+  translate: 0 -7px;
+  scale: 1.015;
 }
 
 .about-hover-lift-sm:hover {
-  transform: translateY(-4px);
+  transform: none;
+  translate: 0 -5px;
+  scale: 1.015;
 }
 
 .about-hover-lift-xs:hover {
-  transform: translateY(-3px);
+  transform: none;
+  translate: 0 -3px;
+  scale: 1.025;
 }
 
 @media (hover: none) {
   .about-hover-lift:hover,
   .about-hover-lift-sm:hover,
   .about-hover-lift-xs:hover {
-    transform: none;
+    translate: none;
+    scale: none;
   }
+}
+
+/* Scroll triggered rise used by About, shared across the other routes. */
+.scroll-reveal {
+  opacity: 0;
+  translate: 0 18px;
+  animation: none !important;
+  transition:
+    opacity 1250ms var(--ease-smooth),
+    translate 1250ms var(--ease-smooth);
+  transition-delay: var(--scroll-reveal-delay, 0ms);
+}
+
+.scroll-reveal.scroll-reveal-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.about-eyebrow-line {
+  position: relative;
+  width: fit-content;
+}
+
+.shared-page-banner {
+  display: flex;
+  min-height: 144px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1.5rem max(5.5%, calc((100% - 1120px) / 2));
+  background-image:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-brand-dark) 88%, transparent),
+      color-mix(in srgb, var(--color-brand-dark) 78%, transparent)
+    ),
+    url('/images/mer_masin.webp');
+  background-size: cover;
+  background-position: center 38%;
+  text-align: left;
+}
+
+.home-section-kicker--center.about-eyebrow-line {
+  margin-inline: auto;
+}
+
+.about-eyebrow-line::after {
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  content: '';
+  transform: scaleX(0.35);
+  transform-origin: center;
+  opacity: 0.45;
+  transition: transform 500ms var(--ease-smooth), opacity 500ms ease;
+}
+
+.about-eyebrow-line:hover::after,
+.group:hover .about-eyebrow-line::after {
+  transform: scaleX(1);
+  opacity: 0.8;
 }
 
 .ui-rise-in-delay-1 {
@@ -94,6 +169,16 @@
   .about-hover-lift,
   .about-hover-lift-sm,
   .about-hover-lift-xs {
+    transition: none !important;
+  }
+
+  .scroll-reveal {
+    opacity: 1;
+    translate: none;
+    transition: none !important;
+  }
+
+  .about-eyebrow-line::after {
     transition: none !important;
   }
 }

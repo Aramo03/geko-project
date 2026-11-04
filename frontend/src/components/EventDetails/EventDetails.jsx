@@ -85,7 +85,7 @@ export default function EventDetails() {
           <span aria-hidden="true">/</span>
           <Link to={backTo}>{t('events.title')}</Link>
         </nav>
-        <p className="event-details__kicker">{t('events.kicker')}</p>
+        <p className="event-details__kicker about-eyebrow-line">{t('events.kicker')}</p>
         <h1 className="event-details__title">{title}</h1>
         {event.date ? (
           <p className="event-details__date">

@@ -35,6 +35,64 @@ export default function App() {
     document.title = t(pageTitleKey(pathname))
   }, [pathname, t, i18n.language])
 
+  // Reuse the About page's staggered rise as content enters the viewport.
+  useEffect(() => {
+    const root = document.querySelector('main:not(.about-page)')
+    if (!root) return undefined
+
+    const revealSelector = 'main > section, main > div, main h1, main h2, article, .ui-rise-in, .about-eyebrow-line, .about-hover-lift, .about-hover-lift-sm, .about-hover-lift-xs'
+    const candidates = new Set()
+    const reveal = (scope) => {
+      if (scope.matches?.(revealSelector)) candidates.add(scope)
+      scope.querySelectorAll?.(revealSelector).forEach((item) => candidates.add(item))
+    }
+    reveal(root)
+
+    const observer = 'IntersectionObserver' in window
+      ? new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return
+            entry.target.classList.add('scroll-reveal-visible')
+            observer.unobserve(entry.target)
+          })
+        }, { threshold: 0.08, rootMargin: '0px 0px -35px 0px' })
+      : null
+
+    candidates.forEach((element, index) => {
+      element.classList.add('scroll-reveal')
+      element.style.setProperty('--scroll-reveal-delay', `${(index % 4) * 70}ms`)
+      if (observer) observer.observe(element)
+      else element.classList.add('scroll-reveal-visible')
+    })
+
+    const mutations = new MutationObserver((records) => {
+      records.forEach(({ addedNodes }) => addedNodes.forEach((node) => {
+        if (node.nodeType !== Node.ELEMENT_NODE) return
+        const found = new Set()
+        if (node.matches?.(revealSelector)) found.add(node)
+        node.querySelectorAll?.(revealSelector).forEach((item) => found.add(item))
+        found.forEach((element) => {
+          if (element.classList.contains('scroll-reveal')) return
+          element.classList.add('scroll-reveal')
+          element.style.setProperty('--scroll-reveal-delay', `${(candidates.size % 4) * 70}ms`)
+          candidates.add(element)
+          if (observer) observer.observe(element)
+          else element.classList.add('scroll-reveal-visible')
+        })
+      }))
+    })
+    mutations.observe(root, { childList: true, subtree: true })
+
+    return () => {
+      mutations.disconnect()
+      observer?.disconnect()
+      candidates.forEach((element) => {
+        element.classList.remove('scroll-reveal', 'scroll-reveal-visible')
+        element.style.removeProperty('--scroll-reveal-delay')
+      })
+    }
+  }, [pathname])
+
   // <html lang> follows the active UI language (am/en/ru), so screen
   // readers and crawlers never stay on the initial value after a switch.
   useEffect(() => {

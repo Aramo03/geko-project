@@ -130,7 +130,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .home-reviews__card:hover {
-    transform: translateY(-5px);
+    transform: none;
     border-color: var(--color-accent);
   }
 }

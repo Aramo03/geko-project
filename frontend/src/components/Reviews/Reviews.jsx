@@ -65,7 +65,7 @@ export default function Reviews({
       aria-labelledby="home-reviews-title"
     >
       {kickerKey ? (
-        <p className="home-section-kicker home-section-kicker--center">{t(kickerKey)}</p>
+        <p className="home-section-kicker home-section-kicker--center about-eyebrow-line">{t(kickerKey)}</p>
       ) : null}
       <h2 id="home-reviews-title">{t(titleKey)}</h2>
       {leadKey ? <p className="home-reviews__lead">{t(leadKey)}</p> : null}
@@ -79,7 +79,7 @@ export default function Reviews({
       {!loading && !error && reviews.length > 0 && (
         <div className="home-reviews__list">
           {reviews.map((review) => (
-            <article className="home-reviews__card" key={review.id}>
+            <article className="home-reviews__card about-hover-lift" key={review.id}>
               <div className="home-reviews__header">
                 <h3>{review.full_name}</h3>
 

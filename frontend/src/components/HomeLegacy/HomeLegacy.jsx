@@ -13,7 +13,7 @@ export default function HomeLegacy() {
           <div className="home-legacy__photo" />
         </div>
         <div className="home-legacy__content">
-          <p className="home-section-kicker">{t('home.legacy.kicker')}</p>
+          <p className="home-section-kicker about-eyebrow-line">{t('home.legacy.kicker')}</p>
           <h2 id="home-legacy-title" className="home-section-title">
             {t('home.legacy.title')}
           </h2>

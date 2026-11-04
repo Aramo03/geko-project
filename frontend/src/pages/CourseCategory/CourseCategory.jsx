@@ -74,18 +74,26 @@ export default function CourseCategory() {
     : loadedTitle || t('categories.untitled')
 
   return (
-    <main className="page course-category-page">
-      <div className="course-category-shell">
-        {id ? (
-          <Link to="/course-category" className="course-category-back">
-            {t('nav.courses')}
-          </Link>
-        ) : null}
-        <header className="course-category-intro">
-          <p className="course-category-kicker">{t('categories.kicker')}</p>
+    <main className="course-category-page">
+      <section className="course-category-banner shared-page-banner">
+        <div className="course-category-banner__inner">
+          <p className="course-category-kicker about-eyebrow-line">{t('categories.kicker')}</p>
           <h1>{title}</h1>
           {!id ? <p className="course-category-lead">{t('categories.lead')}</p> : null}
-        </header>
+          <nav className="course-category-breadcrumb" aria-label={t('about.breadcrumb')}>
+            <Link to="/">{t('nav.home')}</Link>
+            <span aria-hidden="true">/</span>
+            {id ? <Link to="/course-category">{t('nav.courses')}</Link> : <span>{t('nav.courses')}</span>}
+            {id ? (
+              <>
+                <span aria-hidden="true">/</span>
+                <span>{title}</span>
+              </>
+            ) : null}
+          </nav>
+        </div>
+      </section>
+      <div className="course-category-shell">
         {loading && (
           <p className="course-category-state" role="status">
             {t('common.loading')}

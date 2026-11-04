@@ -49,7 +49,7 @@ export default function PopularCourses() {
 
   return (
     <section className="popular-courses home-shell" aria-labelledby="popular-courses-title">
-      <p className="home-section-kicker home-section-kicker--center">
+      <p className="home-section-kicker home-section-kicker--center about-eyebrow-line">
         {t('home.popularCourses.kicker')}
       </p>
       <h2 id="popular-courses-title" className="home-section-title home-section-title--center">

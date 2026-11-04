@@ -117,7 +117,7 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-decoration: none;
-  transition: background-color 0.2s ease;
+  transition: background-color 800ms ease;
 }
 
 .home-hero__cta:hover {
@@ -139,7 +139,7 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-decoration: none;
-  transition: background-color 0.2s ease;
+  transition: background-color 800ms ease;
 }
 
 .home-hero__cta:hover {

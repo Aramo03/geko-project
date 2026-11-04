@@ -56,14 +56,16 @@ export default function Events() {
 
   return (
     <main className="events-page">
-      <section className="events-hero">
-        <nav className="events-hero__crumbs" aria-label={t('about.breadcrumb')}>
-          <Link to="/">{t('nav.home')}</Link>
-          <span aria-hidden="true">/</span>
-          <span>{t(`events.${tab}`)}</span>
-        </nav>
-        <p className="events-kicker">{t('events.kicker')}</p>
-        <h1 className="events-hero__title">{t(`events.hero.${tab}`)}</h1>
+      <section className="events-hero shared-page-banner">
+        <div className="events-hero__inner">
+          <p className="events-kicker about-eyebrow-line">{t('events.kicker')}</p>
+          <h1 className="events-hero__title">{t(`events.hero.${tab}`)}</h1>
+          <nav className="events-hero__crumbs" aria-label={t('about.breadcrumb')}>
+            <Link to="/">{t('nav.home')}</Link>
+            <span aria-hidden="true">/</span>
+            <span>{t(`events.${tab}`)}</span>
+          </nav>
+        </div>
       </section>
 
       <section className="events-section">

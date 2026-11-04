@@ -22,7 +22,10 @@ export default function Home() {
   const heroKicker = localizedText(hero.kicker, language) || t('home.heroKicker')
   const heroTitle = localizedText(hero.title, language) || t('home.heroTitle')
   const heroText = localizedText(hero.text, language) || t('home.heroText')
-  const heroCta = localizedText(hero.cta, language) || t('home.heroCta')
+  const configuredHeroCta = localizedText(hero.cta, language)
+  const heroCta = language.toLowerCase().startsWith('en') && /\benroll\b/i.test(configuredHeroCta)
+    ? t('home.heroCta')
+    : configuredHeroCta || t('home.heroCta')
   const heroLink =
     typeof hero.button_link === 'string' && hero.button_link.trim()
       ? hero.button_link.trim()
@@ -66,7 +69,7 @@ export default function Home() {
       <section className="home-hero" aria-labelledby="home-hero-title">
         <div className="home-hero__shell">
           <div className="home-hero__copy">
-            <p className="home-hero__kicker">{heroKicker}</p>
+            <p className="home-hero__kicker about-eyebrow-line">{heroKicker}</p>
             <h1 id="home-hero-title" className="home-hero__title">
               {heroTitle}
             </h1>

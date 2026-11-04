@@ -80,7 +80,7 @@ export default function Contacts() {
     <main className="contacts-page">
       <div className="contacts-shell">
         <header className="contacts-intro">
-          <p className="contacts-kicker">{t('contacts.kicker')}</p>
+          <p className="contacts-kicker about-eyebrow-line">{t('contacts.kicker')}</p>
           <h1>{t('contacts.title')}</h1>
           <p className="contacts-lead">{t('contacts.lead')}</p>
         </header>
@@ -88,7 +88,7 @@ export default function Contacts() {
         <div className="contacts-layout">
           <aside className="contacts-aside">
             {details.phone ? (
-              <article className="contacts-card">
+              <article className="contacts-card about-hover-lift">
                 <span className="contacts-card-icon" aria-hidden="true">
                   <FaPhoneAlt size={13} />
                 </span>
@@ -99,7 +99,7 @@ export default function Contacts() {
               </article>
             ) : null}
             {details.email ? (
-              <article className="contacts-card">
+              <article className="contacts-card about-hover-lift">
                 <span className="contacts-card-icon" aria-hidden="true">
                   <FaEnvelope size={14} />
                 </span>
@@ -110,7 +110,7 @@ export default function Contacts() {
               </article>
             ) : null}
             {details.address ? (
-              <article className="contacts-card">
+              <article className="contacts-card about-hover-lift">
                 <span className="contacts-card-icon" aria-hidden="true">
                   <FaMapMarkerAlt size={14} />
                 </span>

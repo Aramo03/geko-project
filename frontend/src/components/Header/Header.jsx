@@ -186,7 +186,7 @@ export default function Header() {
             to={buttonLink}
             className="rounded-[6px] border border-brand-ink px-4 py-[9px] text-[11px] font-semibold text-brand-ink transition hover:bg-brand-soft"
           >
-            {t('header.enrollNow')}
+            {t('header.registerNow')}
           </Link>
         </div>
 
@@ -220,7 +220,7 @@ export default function Header() {
             onClick={() => setMenuOpen(false)}
             className="mt-2 rounded-md border border-brand-ink px-3 py-2 text-center text-sm font-medium text-brand-ink"
           >
-            {t('header.enrollNow')}
+            {t('header.registerNow')}
           </Link>
         </nav>
       ) : null}

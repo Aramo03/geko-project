@@ -4,7 +4,57 @@
   min-height: 60vh;
   background: var(--color-canvas);
   color: var(--color-brand-ink);
-  padding: 3rem 1rem 4.5rem;
+  padding: 0 0 4.5rem;
+}
+
+.course-category-banner {
+  color: var(--color-white);
+}
+
+.course-category-banner__inner {
+  width: min(1120px, calc(100% - 5rem));
+  margin: 0 auto;
+}
+
+.course-category-banner .course-category-kicker {
+  color: var(--color-accent);
+}
+
+.course-category-banner h1 {
+  margin: 0;
+  color: var(--color-white);
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  font-weight: 750;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.course-category-banner .course-category-lead {
+  max-width: 36rem;
+  margin: 0.5rem 0 0;
+  color: rgb(255 255 255 / 82%);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.course-category-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.65rem;
+  color: rgb(255 255 255 / 78%);
+  font-size: 0.8rem;
+}
+
+.course-category-breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 700ms ease;
+}
+
+.course-category-breadcrumb a:hover {
+  color: var(--color-white);
 }
 
 .course-category-shell {
@@ -94,7 +144,11 @@
 
 @media (max-width: 480px) {
   .course-category-page {
-    padding: 2rem 0.75rem 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .course-category-banner__inner {
+    width: calc(100% - 2rem);
   }
 
   .course-category-shell {
