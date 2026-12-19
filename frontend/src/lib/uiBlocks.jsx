@@ -1,11 +1,6 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react'
-import { api } from '../api/client.js'
-
-export function asBlockList(data) {
-  if (Array.isArray(data)) return data
-  if (Array.isArray(data?.results)) return data.results
-  return []
-}
+import { createContext, useContext, useMemo } from 'react'
+import { mediaUrl } from '../api/client.js'
+import { useCollection } from './useCollection.js'
 
 export function findBlock(blocks, key) {
   if (!Array.isArray(blocks)) return null
@@ -48,7 +43,7 @@ export function contactChannels(blocks) {
     phone: pick('phone'),
     email: pick('email'),
     map: stringField(footer.map),
-    logo,
+    logo: logo.startsWith('/media/') ? mediaUrl(logo) : logo,
     buttonLink,
     footerPayload: footer,
   }
@@ -66,40 +61,7 @@ export function socialLinks(footerPayload) {
 const UiBlocksContext = createContext(null)
 
 function useUiBlocksState() {
-  const [blocks, setBlocks] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(false)
-
-  useEffect(() => {
-    let active = true
-    setLoading(true)
-    setError(false)
-
-    api
-      .get('/api/ui-blocks/')
-      .then((res) => {
-        if (!active) return
-        const list = asBlockList(res.data)
-        if (!list) {
-          setError(true)
-          setBlocks([])
-          return
-        }
-        setBlocks(list)
-      })
-      .catch(() => {
-        if (!active) return
-        setError(true)
-        setBlocks([])
-      })
-      .finally(() => {
-        if (active) setLoading(false)
-      })
-
-    return () => {
-      active = false
-    }
-  }, [])
+  const { items: blocks, loading, error } = useCollection('/api/ui-blocks/', { retain: true })
 
   const channels = useMemo(() => contactChannels(blocks), [blocks])
   const socials = useMemo(() => socialLinks(channels.footerPayload), [channels])

@@ -1,194 +1,288 @@
-/* About — motion, layered backgrounds, and effects not covered by Tailwind utilities */
-
 .about-page {
-  overflow-x: clip;
+  overflow-wrap: anywhere;
 }
 
-/* Softer motion stays on this page. Shared tokens and other routes keep their own timing. */
-.about-page .animate-rise-in {
-  animation-duration: 900ms;
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2rem, 4vw, 4rem) 6%;
+  align-content: center;
+  padding-block: clamp(2rem, 4vw, 5rem) clamp(3.5rem, 7vw, 8rem);
 }
 
-.about-page .about-hover-lift,
-.about-page .about-hover-lift-sm,
-.about-page .about-hover-lift-xs {
-  transition:
-    translate 480ms cubic-bezier(0.16, 0.7, 0.2, 1),
-    scale 480ms cubic-bezier(0.16, 0.7, 0.2, 1),
-    box-shadow 480ms ease,
-    border-color 320ms ease,
-    background-color 320ms ease,
-    color 320ms ease;
+.about-intro .display {
+  font-size: clamp(3rem, 7vw, 7.75rem);
+  margin-top: clamp(1rem, 2vw, 2rem);
 }
 
-.about-page .about-hover-lift:hover {
-  transform: none;
-  translate: 0 -7px;
-  scale: 1.015;
-}
-
-.about-page .about-hover-lift-sm:hover {
-  transform: none;
-  translate: 0 -5px;
-  scale: 1.015;
-}
-
-.about-page .about-hover-lift-xs:hover {
-  transform: none;
-  translate: 0 -3px;
-  scale: 1.025;
-}
-
-@media (hover: none) {
-  .about-page .about-hover-lift:hover,
-  .about-page .about-hover-lift-sm:hover,
-  .about-page .about-hover-lift-xs:hover {
-    translate: none;
-    scale: none;
-  }
-}
-
-@media (max-width: 375px) {
-  .about-page :where(h1, h2, h3, p, span) {
-    overflow-wrap: anywhere;
-  }
-
-  .about-team-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.about-banner-bg {
-  background-image:
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--color-brand-dark) 88%, transparent),
-      color-mix(in srgb, var(--color-brand-dark) 78%, transparent)
-    ),
-    url('/images/mer_masin.webp');
-  background-size: cover;
-  background-position: center 38%;
-}
-
-.about-cta-bg {
-  background-image:
-    linear-gradient(
-      110deg,
-      color-mix(in srgb, var(--color-brand-dark) 96%, transparent),
-      color-mix(in srgb, var(--color-brand-hover) 94%, transparent)
-    ),
-    url('/images/mer_masin.webp');
-  background-size: cover;
-  background-position: center 47%;
-  transition: background-position 700ms ease;
-}
-
-.about-cta-bg:hover {
-  background-position: center 43%;
-}
-
-.about-cta-bg .about-cta-primary,
-.about-cta-bg .about-cta-primary:hover {
-  color: var(--color-brand-dark);
-  background-color: var(--color-white);
-  border-color: var(--color-white);
-}
-
-.about-cta-bg .about-cta-primary:hover {
-  color: var(--color-white);
-  background-color: var(--color-brand-dark);
-  border-color: var(--color-brand-dark);
-}
-
-.about-eyebrow-line {
-  position: relative;
-  width: fit-content;
-}
-
-.about-eyebrow-line::after {
-  position: absolute;
-  right: 0;
-  bottom: -5px;
-  left: 0;
-  height: 2px;
-  border-radius: 2px;
-  background: currentColor;
-  content: '';
-  transform: scaleX(0.35);
-  transform-origin: center;
-  opacity: 0.45;
-  transition:
-    transform 220ms var(--ease-smooth),
-    opacity 220ms ease;
-}
-
-.about-eyebrow-line:hover::after,
-.group:hover .about-eyebrow-line::after {
-  transform: scaleX(1);
-  opacity: 0.8;
-}
-
-.about-hover-icon:hover .about-icon-spin {
-  transform: rotate(-8deg) scale(1.12);
+.about-founders {
+  align-self: center;
+  grid-area: 1 / 2 / 3;
   background: var(--color-brand);
-  color: var(--color-white);
 }
 
-.about-hover-icon:hover .about-icon-spin svg {
-  transform: rotate(8deg);
+.about-founders img,
+.about-founders:not(:has(img))::before {
+  width: 100%;
+  aspect-ratio: 1280 / 970;
+  height: auto;
 }
 
-.about-icon-spin,
-.about-icon-spin svg {
-  transition:
-    transform var(--duration-normal) var(--ease-smooth),
-    background-color 220ms ease,
-    color 220ms ease;
+.about-founders:not(:has(img))::before {
+  content: "";
+  display: block;
+  background: repeating-radial-gradient(circle at 74% 88%, var(--color-accent) 0 1px, transparent 2px 8%);
 }
 
-.about-story-image-hover {
-  transition:
-    transform var(--duration-slow) var(--ease-smooth),
-    box-shadow 350ms ease;
+.about-founders figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .85rem 1.2rem;
+  color: var(--color-canvas);
 }
 
-.about-story-image-hover:hover {
-  transform: scale(1.025) rotate(-0.35deg);
-  box-shadow: var(--shadow-elevated);
+.about-founders figcaption span {
+  flex: none;
+  width: 3.75rem;
+  height: 1rem;
+  background: repeating-linear-gradient(115deg, var(--color-accent) 0 4px, transparent 4px 8px);
 }
 
-.about-button-arrow span {
-  transition: transform var(--duration-fast) ease;
+.about-story {
+  align-self: end;
+  border-top: 1px solid var(--color-brand);
+  padding-top: 1.25rem;
 }
 
-.about-button-arrow:hover span {
-  transform: translateX(4px);
+.about-story h2,
+.about-cta h2 {
+  font-size: clamp(1.9rem, 3.25vw, 3.6rem);
+  letter-spacing: -.04em;
+  font-weight: 650;
+  line-height: 1.08;
+  text-wrap: balance;
 }
 
-.about-stat-strong:hover {
-  transform: scale(1.04);
+.about-story h2 {
+  margin-block: .85rem 1.25rem;
+}
+
+.about-story p:not(.eyebrow),
+.about-values p,
+.about-team header p,
+.about-statement p {
+  max-width: 56ch;
+  line-height: 1.6;
+  font-size: clamp(1rem, 1.18vw, 1.25rem);
+  text-wrap: pretty;
+}
+
+.about-story p + p {
+  margin-top: .8rem;
+}
+
+.about-story .text-link {
+  margin-top: 1.25rem;
+}
+
+.about-values,
+.about-team header {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 2rem 6%;
+}
+
+.about-values ol {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.about-values li {
+  display: grid;
+  grid-template-columns: 1fr 6fr;
+  padding-block: clamp(1.5rem, 2.6vw, 3rem);
+  border-top: 1px solid var(--color-border);
+}
+
+.about-values li:first-child {
+  border-color: var(--color-brand);
+}
+
+.about-values .eyebrow {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: var(--color-accent);
   color: var(--color-brand);
 }
 
-.about-stat-strong {
-  transition:
-    transform 650ms var(--ease-smooth),
-    color 650ms var(--ease-smooth);
+.about-values h3 {
+  font-size: clamp(1.55rem, 2.4vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -.03em;
+  font-weight: 600;
+  margin-bottom: .75rem;
 }
 
-@media (hover: none) {
-  .about-story-image-hover:hover,
-  .about-stat-strong:hover {
-    transform: none;
+.about-values p,
+.about-team header p {
+  color: var(--color-text-muted);
+}
+
+.about-statement {
+  background: var(--color-brand);
+  color: var(--color-canvas);
+}
+
+.about-statement .wrap {
+  display: grid;
+  grid-template-columns: 1fr 4fr;
+  gap: clamp(2rem, 4vw, 4rem) 5%;
+}
+
+.about-statement .eyebrow {
+  color: var(--color-accent);
+}
+
+.about-statement h2::before {
+  content: "";
+  display: block;
+  width: clamp(4rem, 9vw, 9rem);
+  aspect-ratio: 1.6;
+  clip-path: polygon(20% 0, 40% 0, 26% 38%, 44% 38%, 44% 100%, 0 100%, 0 46%, 20% 0, 76% 0, 96% 0, 82% 38%, 100% 38%, 100% 100%, 56% 100%, 56% 46%, 76% 0);
+  background: var(--color-cta-accent);
+  margin-bottom: 1.5rem;
+}
+
+.about-statement blockquote {
+  font-size: clamp(1.85rem, 3.75vw, 4.1rem);
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1.12;
+  text-wrap: pretty;
+}
+
+.about-statement h3,
+.about-statement p {
+  border-top: 1px solid color-mix(in srgb, var(--color-canvas) 35%, transparent);
+  padding-top: 1.5rem;
+}
+
+.about-team header {
+  align-items: end;
+  margin-bottom: clamp(2rem, 4vw, 4rem);
+}
+
+.about-roster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 3rem clamp(1.25rem, 2.2vw, 2.5rem);
+}
+
+.about-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-top: 1px solid var(--color-border);
+  padding-block: clamp(2rem, 4vw, 5rem);
+}
+
+.about-cta h2 {
+  flex: 1 1 20rem;
+  max-width: 21ch;
+}
+
+.about-cta > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+}
+
+@media (max-width: 900px) {
+  .about-founders {
+    grid-row: 1;
+  }
+
+  .about-intro header {
+    align-self: center;
+  }
+
+  .about-story {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 0 6%;
+  }
+
+  .about-story h2 {
+    grid-row: 2 / span 2;
+  }
+
+  .about-story p:not(.eyebrow) {
+    grid-column: 2;
+  }
+
+  .about-story .text-link {
+    justify-self: start;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .about-page *,
-  .about-page *::before,
-  .about-page *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+@media (max-width: 760px) {
+  .about-statement .wrap,
+  .about-values,
+  .about-team header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .about-statement h2 {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .about-statement h2::before {
+    margin: 0;
+    width: 3rem;
+  }
+
+  .about-statement p {
+    border: 0;
+    padding: 0;
+  }
+
+  .about-values li {
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .about-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .about-intro .display {
+    font-size: clamp(2.9rem, 12vw, 4rem);
+  }
+
+  .about-founders {
+    grid-area: auto;
+  }
+
+  .about-story {
+    display: block;
+    border: 0;
+    padding: 0;
+  }
+
+  .about-roster {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
   }
 }

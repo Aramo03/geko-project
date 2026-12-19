@@ -1,76 +1,12 @@
-.home-legacy {
-  padding-top: 3rem;
-  padding-bottom: 3rem;
-}
-
-.home-legacy__grid {
-  display: grid;
-  gap: 2rem;
-  align-items: center;
-}
-
-@media (min-width: 900px) {
-  .home-legacy__grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  }
-}
-
-.home-legacy__photo {
-  min-height: 18rem;
-  border-radius: 18px;
-  background: linear-gradient(145deg, var(--color-mint), #fff 55%, var(--color-brand-soft));
-  border: 1px solid var(--color-brand-soft);
-}
-
-.home-legacy__lead {
-  margin: 0 0 1.25rem;
-  color: var(--color-copy-muted);
-  line-height: 1.75;
-  font-size: 0.92rem;
-}
-
-.home-legacy__list {
-  margin: 0 0 1.5rem;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 0.65rem;
-}
-
-.home-legacy__list li {
-  position: relative;
-  padding-left: 1.35rem;
-  color: var(--color-brand-ink);
-  font-size: 0.88rem;
-  font-weight: 600;
-}
-
-.home-legacy__list li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.45rem;
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 999px;
-  background: var(--color-accent);
-}
-
-.home-legacy__cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.6rem;
-  padding: 0 1.25rem;
-  border-radius: 6px;
-  background: var(--color-brand);
-  color: #fff;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-}
-
-.home-legacy__cta:hover {
-  background: var(--color-brand-hover);
+.home-school { background: var(--color-brand-soft); }
+.home-school .wrap { display: grid; grid-template-columns: 46fr 54fr; gap: 8%; align-items: center; }
+.home-school figure { min-width: 0; }
+.home-school img { width: 100%; aspect-ratio: 1280 / 970; }
+.home-school figcaption { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; }
+.home-school figcaption::after { content: ""; height: 1px; background: currentColor; flex: 1; }
+.home-school .section-head { margin-bottom: 1.25rem; }
+.home-school .section-head + p { font-size: clamp(1.1rem, 1.45vw, 1.5rem); max-width: 42ch; line-height: 1.4; }
+@media (max-width: 760px) {
+  .home-school .wrap { grid-template-columns: 100%; gap: 2rem; }
+  .home-school figure { order: 2; }
 }

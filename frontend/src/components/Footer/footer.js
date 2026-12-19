@@ -1,12 +1,6 @@
-export const NAV_ITEMS = [
-  { to: '/', key: 'nav.home' },
-  { to: '/about-us', key: 'nav.about' },
-  { to: '/course-category', key: 'nav.courses' },
-  { to: '/events', key: 'nav.events' },
-  { to: '/contacts', key: 'nav.contacts' },
-]
+export const SCHOOL_URL = 'https://gekoeducation.com/'
 
-export const FOOTER_LEGAL_LINKS = {
-  privacy: 'https://gekoeducation.com/',
-  terms: 'https://gekoeducation.com/',
+export function returnToTop() {
+  document.querySelector('.header-row .brand-lockup')?.focus({ preventScroll: true })
+  window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
 }

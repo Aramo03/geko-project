@@ -1,11 +1,84 @@
 .header-shell {
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  position: relative;
+  z-index: 5;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-canvas);
+  color: var(--color-brand);
 }
-
-.header-shell a:focus-visible,
-.header-shell button:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
+.header-skip { position: absolute; left: 1rem; top: 1rem; z-index: 1; transform: translateY(-160%); }
+.header-skip:focus { transform: none; }
+.header-channels { background: var(--color-brand); color: var(--color-canvas); }
+.header-channels .wrap, .header-channels a, .header-social, .header-row,
+.header-nav, .brand-lockup, .header-locale button { display: flex; align-items: center; }
+.header-channels .wrap { gap: 0 1.75rem; flex-wrap: wrap; font-size: .85rem; }
+.header-channels a { gap: .6em; min-height: 36px; }
+.header-social { margin-left: auto; }
+.header-social a { justify-content: center; width: 38px; }
+.header-channels a:hover { color: var(--color-accent); }
+.header-row { min-height: clamp(5rem, 6.2vw, 6.75rem); gap: clamp(1rem, 2.2vw, 2.75rem); }
+.brand-lockup { gap: .45rem; font: 900 1.8rem/.95 var(--font-display); letter-spacing: -.065em; }
+.brand-lockup img { width: 3.2rem; height: 3.2rem; object-fit: contain; }
+.brand-lockup small { display: block; margin-top: .2rem; font-size: .83rem; letter-spacing: .04em; }
+.header-nav { margin-inline: auto; gap: clamp(1.3rem, 2.3vw, 3.25rem); }
+.header-nav a, .header-locale button { font: 600 clamp(.92rem, 1.1vw, 1.15rem)/1.2 var(--font-display); }
+.header-nav a { display: flex; align-items: center; min-height: 44px; position: relative; }
+.header-nav a::before, .header-drawer nav > a:not(.btn)::before {
+  content: "";
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  background: var(--color-brand-hover);
+  position: absolute;
+  left: -.84rem;
+  transform: scale(0);
+  transition: transform var(--duration-normal) var(--ease-smooth);
+}
+.header-shell nav a:is(:hover, [aria-current], .current)::before { transform: none; }
+.header-row .header-enroll { font-size: .94rem; min-height: 44px; padding: .8rem 1.2rem; }
+.header-locale { position: relative; }
+.header-locale button { gap: .45rem; min-height: 44px; }
+.header-locale button[aria-expanded=true] svg { transform: rotate(180deg); }
+.header-options {
+  position: absolute;
+  top: calc(100% + .3rem);
+  right: -.75rem;
+  min-width: 10rem;
+  background: var(--color-canvas);
+  padding: .4rem;
+  border: 1px solid;
+  animation: unfold var(--duration-normal) var(--ease-smooth);
+}
+.header-options button { width: 100%; padding: .625rem; font-size: .95rem; gap: .8rem; }
+.header-options button:hover { background: var(--color-brand-soft); }
+.header-options button[aria-pressed=true] { background: var(--color-accent); }
+.header-burger, .header-drawer { display: none; }
+@media (max-width: 1080px) {
+  .header-shell > .header-channels, .header-nav { display: none; }
+  .header-row { min-height: 4.75rem; gap: 1.1rem; }
+  .header-locale { margin-left: auto; }
+  .header-burger { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid; }
+  .header-drawer { display: block; border-top: 1px solid var(--color-border); animation: unfold var(--duration-normal) var(--ease-smooth); }
+  .header-drawer nav { padding-block: 1rem 1.5rem; }
+  .header-drawer nav > a:not(.btn) {
+    display: flex;
+    position: relative;
+    align-items: center;
+    min-height: 3.6rem;
+    font: bold clamp(1.3rem, 5vw, 2.5rem)/1.15 var(--font-display);
+    letter-spacing: -.035em;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .header-drawer nav > a:not(.btn)::before { left: auto; right: .2rem; }
+  .header-drawer .header-enroll { display: none; }
+  .header-drawer .header-channels .wrap { padding-block: .5rem; }
+  .header-drawer .header-channels a { min-height: 44px; }
+  .header-social { margin-left: 0; gap: .4rem; }
+}
+@media (max-width: 580px) {
+  .header-row { min-height: 4.25rem; }
+  .brand-lockup { font-size: 1.5rem; }
+  .brand-lockup img { width: 2.8rem; height: 2.8rem; }
+  .brand-lockup small { font-size: .68rem; }
+  .header-row .header-enroll { display: none; }
+  .header-drawer .header-enroll { display: flex; margin-top: 1rem; }
 }

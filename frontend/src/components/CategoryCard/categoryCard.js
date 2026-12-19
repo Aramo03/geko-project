@@ -5,8 +5,5 @@ export function categoryLabel(category) {
 }
 
 export function categoryImage(category) {
-  const raw = category?.local_image || category?.image_url || ''
-  if (!raw) return ''
-  if (/^https?:\/\//i.test(raw)) return raw
-  return mediaUrl(raw)
+  return mediaUrl(category?.local_image || category?.image_url)
 }

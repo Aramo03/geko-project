@@ -1,0 +1,8 @@
+@import '../../styles/forms.css';
+
+.contact-form select:disabled {
+  background-color: var(--color-canvas);
+  color: var(--color-text-muted);
+  cursor: default;
+  opacity: 1;
+}

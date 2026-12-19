@@ -26,7 +26,10 @@ i18n.use(LanguageDetector).use(initReactI18next).init({
 
 function applyDocumentLang(lng) {
   if (typeof document === 'undefined') return
-  document.documentElement.lang = (lng || 'en').split('-')[0]
+  const code = (lng || 'en').split('-')[0]
+  document.documentElement.lang = code
+  // Keep GEKO's am contract on html, use the Armenian language tag for the content.
+  document.getElementById('root')?.setAttribute('lang', code === 'am' ? 'hy' : code)
 }
 
 applyDocumentLang(i18n.resolvedLanguage || i18n.language)

@@ -1,109 +1,113 @@
-/* Course category — layout; motion via animations.css (.ui-rise-in, .about-hover-lift) */
-
 .course-category-page {
-  min-height: 60vh;
-  background: var(--color-canvas);
-  color: var(--color-brand-ink);
-  padding: 3rem 1rem 4.5rem;
+  padding-top: clamp(1rem, 2vw, 2rem);
 }
 
-.course-category-shell {
-  width: min(100%, var(--container-page));
-  margin: 0 auto;
-  padding: 0 1rem;
-}
-
-.course-category-back {
-  display: inline-block;
-  margin-bottom: 1.25rem;
+.catalog-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-block: clamp(1.5rem, 3vw, 3.5rem) clamp(2rem, 5vw, 5rem);
   color: var(--color-brand);
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: color var(--duration-fast) ease;
 }
 
-.course-category-back:hover,
-.course-category-back:focus-visible {
+.catalog-intro h1 {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.catalog {
+  display: grid;
+  grid-template-columns: minmax(12rem, 21%) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 5rem);
+  margin-block: 1.5rem var(--spacing-section);
+}
+
+.catalog:last-child {
+  margin-bottom: 0;
+}
+
+#catalog-filter,
+.catalog-tools {
+  display: flex;
+  align-items: center;
+  min-height: 4.25rem;
+  padding-block: .65rem;
+  border-top: 1px solid var(--color-brand);
+}
+
+.catalog-tools {
+  justify-content: space-between;
+  gap: .75rem;
+}
+
+.catalog-tools h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem 1.25rem;
+}
+
+.catalog-tools span {
+  color: var(--color-text-muted);
+}
+
+.catalog-view, .catalog-pages {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.catalog-view button,
+.catalog-pages button {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding-inline: .3rem;
+  border: 1px solid var(--color-border);
+  color: var(--color-brand);
+  transition: background-color var(--duration-fast);
+}
+
+.catalog-pages {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: clamp(2rem, 4vw, 4rem);
+  font: bold 1rem/1 var(--font-mono);
+}
+
+.catalog-pages button:disabled {
+  color: var(--color-text-muted);
+  border-color: transparent;
+}
+
+.catalog-view button[aria-pressed="false"]:hover,
+.catalog-pages button:enabled:not([aria-current]):hover {
+  background: var(--color-accent);
+}
+
+.catalog-view button[aria-pressed="true"],
+.catalog-pages button[aria-current] {
+  background: var(--color-brand);
+  border-color: var(--color-brand);
   color: var(--color-accent);
 }
 
-.course-category-intro {
-  max-width: 40rem;
-  margin: 0 auto 2.25rem;
-  text-align: center;
-}
-
-.course-category-kicker {
-  margin: 0 0 0.5rem;
-  color: var(--color-brand);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.course-category-intro h1 {
-  margin: 0;
-  color: var(--color-text);
-  font-size: clamp(1.75rem, 3vw, 2.35rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-}
-
-.course-category-lead {
-  margin: 0.85rem 0 0;
-  color: var(--color-text-muted);
-  font-size: 0.95rem;
-  line-height: 1.7;
-}
-
-.course-category-state {
-  margin: 1rem 0;
-  text-align: center;
-  color: var(--color-text-muted);
-}
-
-.course-category-state--error {
-  color: var(--color-error);
-}
-
-.category-grid,
-.course-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-  gap: 1.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.category-grid > li,
-.course-grid > li {
-  min-width: 0;
-}
-
-.course-category-comments {
-  display: grid;
-  gap: 1.5rem;
-  margin-top: 2.75rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--color-border);
-}
-
-@media (max-width: 480px) {
-  .course-category-page {
-    padding: 2rem 0.75rem 3rem;
-  }
-
-  .course-category-shell {
-    padding: 0 0.25rem;
-  }
-
-  .category-grid,
-  .course-grid {
+@media (max-width: 55rem) {
+  .catalog {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
+  }
+
+  #catalog-filter {
+    min-height: 3rem;
+  }
+
+  .catalog-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
   }
 }

@@ -1,3 +1,7 @@
+import { FaFacebookF, FaInstagram, FaLinkedinIn } from 'react-icons/fa'
+
+export const SOCIAL_ICONS = { Facebook: FaFacebookF, Instagram: FaInstagram, LinkedIn: FaLinkedinIn }
+
 export const NAV_ITEMS = [
   { to: '/', key: 'nav.home' },
   { to: '/about-us', key: 'nav.about' },
@@ -12,14 +16,6 @@ export const LANGUAGES = [
   { code: 'ru', label: 'Русский', flag: '/images/flags/Russia-flag.webp' },
 ]
 
-export function findBlock(blocks, key) {
-  if (!Array.isArray(blocks)) return null
-  return blocks.find((block) => block?.key === key) || null
-}
-
-export function contactValue(blocks, field) {
-  const header = findBlock(blocks, 'header')?.payload?.[field]
-  const bar = findBlock(blocks, 'contacts_bar')?.payload?.[field]
-  const value = typeof header === 'string' && header.trim() ? header : bar
-  return typeof value === 'string' ? value.trim() : ''
+export function fallbackLogo({ currentTarget }) {
+  if (currentTarget.getAttribute('src') !== '/images/logo.webp') currentTarget.src = '/images/logo.webp'
 }

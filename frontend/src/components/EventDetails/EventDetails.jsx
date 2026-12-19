@@ -1,145 +1,135 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Calendar, ChevronLeft, ChevronRight } from 'lucide-react'
-import { api, pickTranslation } from '../../api/client.js'
-import { eventCover, formatDate, resolveImage } from '../EventCard/eventCard.js'
+import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays } from 'lucide-react'
+import { pickTranslation } from '../../api/client.js'
+import { useRecord } from '../../lib/useCollection.js'
+import { eventCover, eventDate, resolveImage } from '../EventCard/eventCard.js'
+import OptimizedImage from '../OptimizedMedia/OptimizedImage.jsx'
 import { galleryImages, nextIndex } from './eventDetails.js'
 import './eventDetails.css'
 
 export default function EventDetails() {
   const { t, i18n } = useTranslation()
   const { tab, id } = useParams()
-  const [event, setEvent] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(false)
+  const { item: event, loading, retry } = useRecord(`/api/events/${encodeURIComponent(id)}/`)
   const [slide, setSlide] = useState(0)
 
   useEffect(() => {
-    let cancelled = false
-    setLoading(true)
-    setError(false)
     setSlide(0)
-    api
-      .get(`/api/events/${id}/`)
-      .then((res) => {
-        if (cancelled) return
-        if (!res.data || Array.isArray(res.data)) {
-          setError(true)
-          return
-        }
-        setEvent(res.data)
-      })
-      .catch(() => {
-        if (!cancelled) setError(true)
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false)
-      })
-    return () => {
-      cancelled = true
-    }
   }, [id, i18n.language])
 
   const backTo = `/events/${tab}`
   const back = (
-    <Link to={backTo} className="event-details__back">
-      ← {t('events.back')}
+    <Link to={backTo} className="text-link event-details__back">
+      <ArrowLeft size={18} aria-hidden="true" /> {t('events.back')}
     </Link>
   )
 
-  if (loading) {
+  if (!event) {
     return (
-      <main className="event-details">
-        <div className="event-details__content">
-          <p className="events-state" role="status">
-            {t('common.loading')}
-          </p>
-        </div>
-      </main>
-    )
-  }
-
-  if (error || !event) {
-    return (
-      <main className="event-details">
-        <div className="event-details__content">
-          {back}
-          <p className="events-state events-state--error event-details__error" role="alert">
-            {t('common.error')}
-          </p>
-        </div>
+      <main className="event-details wrap section">
+        {back}
+        <h1 className="headline">{t('events.title')}</h1>
+        {loading ? (
+          <p className="state" role="status">{t('common.loading')}</p>
+        ) : (
+          <div className="state" role="alert">
+            <p>{t('common.error')}</p>
+            <button className="text-link" type="button" onClick={retry}>
+              {t('common.retry')}
+            </button>
+          </div>
+        )}
       </main>
     )
   }
 
   const tr = pickTranslation(event.translations)
   const title = tr?.title || t('events.untitled')
+  const date = eventDate(event.date, i18n.language)
   const images = galleryImages(event, resolveImage, eventCover(event))
+  const photoLabel = t('events.photo', { title, index: slide + 1, count: images.length })
+  const changeSlide = (step) => setSlide((index) => nextIndex(index, images.length, step))
+
+  function onGalleryKey(event) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+    event.preventDefault()
+    changeSlide(event.key === 'ArrowRight' ? 1 : -1)
+  }
 
   return (
-    <main className="event-details">
-      <section className="event-details__hero">
-        <nav className="event-details__crumbs" aria-label={t('about.breadcrumb')}>
+    <main className="event-details wrap section">
+      <header className="event-details__hero">
+        <nav className="crumbs" aria-label={t('about.breadcrumb')}>
           <Link to="/">{t('nav.home')}</Link>
           <span aria-hidden="true">/</span>
           <Link to={backTo}>{t('events.title')}</Link>
+          <span aria-hidden="true">/</span>
+          <span>{t(`events.${event.status || tab}`)}</span>
         </nav>
-        <p className="event-details__kicker">{t('events.kicker')}</p>
-        <h1 className="event-details__title">{title}</h1>
-        {event.date ? (
-          <p className="event-details__date">
-            <Calendar size={16} strokeWidth={2} aria-hidden="true" />
-            <span>
-              {t('events.date')}: {formatDate(event.date, i18n.language)}
-            </span>
-          </p>
-        ) : null}
-      </section>
+        <h1 className="display">{title}</h1>
+        {date && (
+          <time className="event-details__date" dateTime={event.date}>
+            <CalendarDays size={20} aria-hidden="true" />
+            {date.full}
+          </time>
+        )}
+      </header>
 
       <div className="event-details__content">
-        {back}
-
-        {images.length > 0 ? (
-          <div className="event-details__gallery">
-            <img src={images[slide]} alt={title} />
-            {images.length > 1 ? (
-              <>
+        {images.length > 0 && (
+          <figure className="event-details__gallery" aria-label={t('events.gallery')} onKeyDown={onGalleryKey}>
+            <div className="event-details__frame">
+              <OptimizedImage
+                key={images[slide]}
+                src={images[slide]}
+                alt={photoLabel}
+                priority
+              />
+            </div>
+            {images.length > 1 && (
+              <figcaption className="event-details__controls">
+                <span className="event-details__counter eyebrow" aria-live="polite" aria-atomic="true">
+                  <span aria-hidden="true">{slide + 1} / {images.length}</span>
+                  <span className="sr-only">{photoLabel}</span>
+                </span>
                 <button
                   type="button"
                   className="event-details__arrow event-details__arrow--prev"
                   aria-label={t('events.prev')}
-                  onClick={() => setSlide(nextIndex(slide, images.length, -1))}
+                  onClick={() => changeSlide(-1)}
                 >
-                  <ChevronLeft size={22} />
+                  <ArrowLeft aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   className="event-details__arrow event-details__arrow--next"
                   aria-label={t('events.next')}
-                  onClick={() => setSlide(nextIndex(slide, images.length, 1))}
+                  onClick={() => changeSlide(1)}
                 >
-                  <ChevronRight size={22} />
+                  <ArrowRight aria-hidden="true" />
                 </button>
-                <span className="event-details__counter">
-                  {slide + 1} / {images.length}
-                </span>
-              </>
-            ) : null}
-          </div>
-        ) : null}
+              </figcaption>
+            )}
+          </figure>
+        )}
 
-        {tr?.description ? (
-          <>
-            <h2 className="event-details__subtitle">{t('events.description')}</h2>
-            <p className="event-details__text">{tr.description}</p>
-          </>
-        ) : null}
-
-        <Link to="/contacts" className="event-details__signup">
-          {t('events.signUp')}
-        </Link>
+        <div className="event-details__copy">
+          {tr?.description && (
+            <>
+              <h2 className="event-details__subtitle">{t('events.description')}</h2>
+              <p className="event-details__text">{tr.description}</p>
+            </>
+          )}
+          <Link to="/contacts" className="btn event-details__signup">
+            {t(event.status === 'completed' ? 'contacts.title' : 'events.signUp')}
+            <ArrowUpRight size={20} aria-hidden="true" />
+          </Link>
+        </div>
       </div>
+      {back}
     </main>
   )
 }

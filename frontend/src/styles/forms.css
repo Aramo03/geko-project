@@ -1,0 +1,133 @@
+.contact-form {
+  container-type: inline-size;
+  display: grid;
+  gap: clamp(1.25rem, 2vw, 2rem);
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  padding: clamp(1.2rem, 3vw, 3.75rem);
+  border-top: 0.45rem solid var(--color-accent);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.contact-form-title {
+  font-size: clamp(1.65rem, 2.6vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.contact-form-grid {
+  display: grid;
+  gap: 1.4rem 1.75rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.contact-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  gap: 0.25rem;
+}
+
+.contact-field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.contact-form :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.875rem;
+  padding: 0.6rem 0.1rem;
+  border: 0;
+  border-bottom: 1px solid var(--color-text-muted);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 1rem;
+  line-height: 1.4;
+  transition: background-color 160ms ease;
+}
+
+.contact-form select {
+  text-overflow: ellipsis;
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 6rem;
+}
+
+.contact-form :is(input, select, textarea):focus {
+  background-color: var(--color-canvas);
+  border-color: var(--color-brand);
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+.contact-form [aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.contact-error,
+.contact-required {
+  color: var(--color-error);
+}
+
+.contact-error {
+  margin-top: 0.15rem;
+  font-size: 0.875rem;
+}
+
+.contact-form button[type="submit"] {
+  justify-self: start;
+  min-width: min(100%, 11.5rem);
+  max-width: 100%;
+}
+
+.contact-form button[type="submit"]:disabled {
+  cursor: wait;
+}
+
+.contact-status {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 1rem;
+  border-left: 3px solid;
+  background-color: var(--color-canvas);
+  color: var(--color-success);
+}
+
+.contact-status > svg {
+  flex-shrink: 0;
+}
+
+.contact-status:focus {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.contact-status-error {
+  color: var(--color-error);
+}
+
+@container (min-width: 27rem) {
+  .contact-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-field-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (max-width: 26.99rem) {
+  .contact-form button[type="submit"] {
+    justify-self: stretch;
+  }
+}

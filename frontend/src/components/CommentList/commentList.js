@@ -1,3 +1,4 @@
+import { formatDate } from '../../lib/dates.js'
 import { commentTarget } from '../CommentForm/commentForm.js'
 
 export function getCommentParams({ category, popularCourse }) {
@@ -19,14 +20,5 @@ export function formatCommentDate(value, language) {
   if (!value) return ''
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return ''
-  const code = (language || 'en').split('-')[0]
-  try {
-    return date.toLocaleDateString(code, {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-    })
-  } catch {
-    return date.toLocaleDateString()
-  }
+  return formatDate(date, language, { year: 'numeric', month: 'short', day: 'numeric' })
 }

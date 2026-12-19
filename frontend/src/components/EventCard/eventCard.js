@@ -1,29 +1,21 @@
+import { formatDate } from '../../lib/dates.js'
 import { mediaUrl } from '../../api/client.js'
 
-const LOCALES = { am: 'hy-AM', en: 'en-GB', ru: 'ru-RU' }
-
 export function resolveImage(url) {
-  if (!url) return ''
-  if (url.startsWith('https://') || url.startsWith('http://')) return url
   return mediaUrl(url)
 }
 
 export function eventCover(event) {
-  return resolveImage(event?.local_image || event?.image_url || '')
+  return resolveImage(event?.local_image || event?.image_url || event?.gallery?.[0]?.image)
 }
 
-export function formatDate(iso, lang) {
-  if (!iso) return ''
-  const code = (lang || 'en').split('-')[0]
-  const date = new Date(iso)
-  if (Number.isNaN(date.getTime())) return ''
-  try {
-    return date.toLocaleDateString(LOCALES[code] || 'en-GB', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-    })
-  } catch {
-    return date.toLocaleDateString()
+export function eventDate(iso, language) {
+  if (!iso) return null
+  const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(iso) ? `${iso}T00:00:00` : iso)
+  if (Number.isNaN(date.getTime())) return null
+  return {
+    day: String(date.getDate()).padStart(2, '0'),
+    month: formatDate(date, language, { month: 'short', year: 'numeric' }),
+    full: formatDate(date, language, { day: 'numeric', month: 'long', year: 'numeric' }),
   }
 }

@@ -18,6 +18,7 @@ export default function CommentList({
   const [comments, setComments] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     const params = getCommentParams({ category, popularCourse })
@@ -41,7 +42,7 @@ export default function CommentList({
           setError(true)
           return
         }
-        setComments(list)
+        setComments(list.filter((item) => item.is_approved !== false && !item.parent))
       })
       .catch(() => {
         if (!cancelled) setError(true)
@@ -53,18 +54,23 @@ export default function CommentList({
     return () => {
       cancelled = true
     }
-  }, [category, popularCourse, refreshKey, i18n.language])
+  }, [category, popularCourse, refreshKey, i18n.language, attempt])
 
   return (
     <section className="comment-list">
       <h2 className="comment-list-title">{t('comments.title')}</h2>
 
-      {loading ? <p className="comment-list-state">{t('common.loading')}</p> : null}
+      {loading ? <p className="state" role="status">{t('common.loading')}</p> : null}
       {!loading && error ? (
-        <p className="comment-list-state comment-list-state-error">{t('common.error')}</p>
+        <div className="state" role="alert">
+          <p>{t('common.error')}</p>
+          <button className="text-link" type="button" onClick={() => setAttempt((n) => n + 1)}>
+            {t('common.retry')}
+          </button>
+        </div>
       ) : null}
       {!loading && !error && comments.length === 0 ? (
-        <p className="comment-list-state">{t('comments.empty')}</p>
+        <p className="state" role="status">{t('comments.empty')}</p>
       ) : null}
       {!loading && !error && comments.length > 0 ? (
         <ul className="comment-list-items">
@@ -76,13 +82,14 @@ export default function CommentList({
                 </span>
                 <div className="comment-card-meta">
                   <h3 className="comment-card-name">{comment.full_name}</h3>
-                  <small className="comment-card-date">
-                    {formatCommentDate(comment.created_at, i18n.language)}
-                  </small>
+                  {comment.created_at && (
+                    <time className="comment-card-date" dateTime={comment.created_at}>
+                      {formatCommentDate(comment.created_at, i18n.language)}
+                    </time>
+                  )}
                 </div>
               </div>
               <p className="comment-card-text">{comment.text}</p>
-              <div className="comment-card-accent" aria-hidden="true" />
             </li>
           ))}
         </ul>

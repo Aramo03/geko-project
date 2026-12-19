@@ -1,31 +1,27 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { LEGACY_FEATURES } from './homeLegacy.js'
+import { ArrowUpRight } from 'lucide-react'
+import OptimizedImage from '../OptimizedMedia/OptimizedImage.jsx'
+import WhyGeko from '../WhyGeko/WhyGeko.jsx'
+import { FOUNDERS } from './homeLegacy.js'
 import './homeLegacy.css'
 
 export default function HomeLegacy() {
   const { t } = useTranslation()
-
   return (
-    <section className="home-legacy home-shell" aria-labelledby="home-legacy-title">
-      <div className="home-legacy__grid">
-        <div className="home-legacy__media" aria-hidden="true">
-          <div className="home-legacy__photo" />
-        </div>
-        <div className="home-legacy__content">
-          <p className="home-section-kicker">{t('home.legacy.kicker')}</p>
-          <h2 id="home-legacy-title" className="home-section-title">
-            {t('home.legacy.title')}
-          </h2>
-          <p className="home-legacy__lead">{t('home.legacy.lead')}</p>
-          <ul className="home-legacy__list">
-            {LEGACY_FEATURES.map((key) => (
-              <li key={key}>{t(key)}</li>
-            ))}
-          </ul>
-          <Link className="home-legacy__cta" to="/about-us">
-            {t('home.legacy.cta')}
-          </Link>
+    <section className="home-school section" aria-labelledby="home-school-title">
+      <div className="wrap">
+        <figure>
+          <OptimizedImage src={FOUNDERS} alt={t('about.storyImageAlt')} width={1280} height={970} />
+          <figcaption className="eyebrow">{t('about.storyImageAlt')}</figcaption>
+        </figure>
+        <div>
+          <div className="section-head">
+            <h2 id="home-school-title" className="headline"><span className="folio" aria-hidden="true">03</span>{t('home.school')}</h2>
+          </div>
+          <p>{t('about.storyText2')}</p>
+          <WhyGeko />
+          <Link className="text-link" to="/about-us">{t('nav.about')} <ArrowUpRight size={18} aria-hidden /></Link>
         </div>
       </div>
     </section>

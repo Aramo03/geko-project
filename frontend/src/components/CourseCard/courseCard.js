@@ -5,11 +5,10 @@ export function courseTitle(course) {
 }
 
 export function courseDescription(course) {
-  return pickTranslation(course?.translations)?.description || ''
+  const translation = pickTranslation(course?.translations)
+  return translation?.description || translation?.desc || ''
 }
 
 export function courseImage(course) {
-  const raw = course?.local_image || course?.image_url || ''
-  if (!raw || raw.startsWith('https://')) return raw
-  return mediaUrl(raw)
+  return mediaUrl(course?.local_image || course?.image_url)
 }

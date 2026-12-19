@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { mediaSrc } from './optimizedMedia.js'
 
 export default function OptimizedImage({
@@ -11,7 +12,8 @@ export default function OptimizedImage({
   ...rest
 }) {
   const resolved = mediaSrc(src)
-  if (!resolved) return null
+  const [failed, setFailed] = useState('')
+  if (!resolved || failed === resolved) return null
 
   return (
     <img
@@ -24,6 +26,7 @@ export default function OptimizedImage({
       loading={priority ? 'eager' : 'lazy'}
       decoding="async"
       fetchPriority={priority ? 'high' : 'auto'}
+      onError={() => setFailed(resolved)}
       {...rest}
     />
   )

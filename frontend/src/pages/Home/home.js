@@ -1,13 +1,17 @@
-import { pickTranslation } from '../../api/client.js'
+import { useEffect, useRef, useState } from 'react'
 
-export function asList(data) {
-  return Array.isArray(data) ? data : null
-}
-
-export function lessonTitle(lesson) {
-  return pickTranslation(lesson?.translations)?.title || ''
-}
-
-export function lessonContent(lesson) {
-  return pickTranslation(lesson?.translations)?.content || ''
+export function useApproachingForm() {
+  const ref = useRef(null)
+  const [show, setShow] = useState(false)
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setShow(true)
+        observer.disconnect()
+      }
+    }, { rootMargin: '600px' })
+    observer.observe(ref.current)
+    return () => observer.disconnect()
+  }, [])
+  return { ref, show }
 }
