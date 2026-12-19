@@ -1,4 +1,0 @@
-.collection-state[aria-busy="true"]::before {
-  animation: loading-print 900ms alternate ease-in-out infinite;
-}
-@keyframes loading-print { to { opacity: .35; } }

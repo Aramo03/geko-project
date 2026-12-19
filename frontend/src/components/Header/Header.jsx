@@ -12,11 +12,31 @@ export default function Header() {
   const { phone, email, logo, buttonLink } = channels
   const language = i18n.resolvedLanguage || 'en'
   const [open, setOpen] = useState(null)
+  const [scrolled, setScrolled] = useState(false)
   const header = useRef(null)
   const languageButton = useRef(null)
   const menuButton = useRef(null)
   const { pathname } = useLocation()
   const toggle = panel => setOpen(open === panel ? null : panel)
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 24)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
+
+  useEffect(() => {
+    const node = header.current
+    const observer = new ResizeObserver(() => {
+      document.documentElement.style.setProperty('--header-height', `${node.offsetHeight}px`)
+    })
+    observer.observe(node)
+    return () => {
+      observer.disconnect()
+      document.documentElement.style.removeProperty('--header-height')
+    }
+  }, [])
 
   useEffect(() => setOpen(null), [pathname])
   useEffect(() => {
@@ -67,7 +87,7 @@ export default function Header() {
   )
 
   return (
-    <header className="header-shell" ref={header}>
+    <header className={`header-shell${scrolled ? ' header-shell--scrolled' : ''}`} ref={header}>
       <a className="header-skip btn" href="#content">{t('header.skip')}</a>
       {channelsBar}
       <div className="wrap header-row">

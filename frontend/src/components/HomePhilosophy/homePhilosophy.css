@@ -1,11 +1,9 @@
 .paths {
   background: var(--color-brand);
   color: var(--color-canvas);
-  scroll-margin-top: 0;
 }
 .paths .folio, .paths .section-head .text-link { color: var(--color-accent); }
 .paths .wrap > .state { color: var(--color-canvas); }
-.paths .wrap > .state[role="alert"]::before { color: var(--color-cta-accent); }
 .paths__layout {
   display: grid;
   grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);

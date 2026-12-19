@@ -1,9 +1,23 @@
 .header-shell {
-  position: relative;
-  z-index: 5;
+  position: sticky;
+  top: 0;
+  z-index: 50;
   border-bottom: 1px solid var(--color-border);
   background: var(--color-canvas);
   color: var(--color-brand);
+  transition: background-color var(--duration-normal), box-shadow var(--duration-normal);
+}
+.header-shell--scrolled {
+  background: color-mix(in srgb, var(--color-canvas) 82%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow: 0 4px 24px rgb(16 63 48 / 10%);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .header-shell--scrolled { background: var(--color-canvas); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .header-shell--scrolled { background: var(--color-canvas); }
 }
 .header-skip { position: absolute; left: 1rem; top: 1rem; z-index: 1; transform: translateY(-160%); }
 .header-skip:focus { transform: none; }
@@ -17,7 +31,7 @@
 .header-channels a:hover { color: var(--color-accent); }
 .header-row { min-height: clamp(5rem, 6.2vw, 6.75rem); gap: clamp(1rem, 2.2vw, 2.75rem); }
 .brand-lockup { gap: .45rem; font: 900 1.8rem/.95 var(--font-display); letter-spacing: -.065em; }
-.brand-lockup img { width: 3.2rem; height: 3.2rem; object-fit: contain; }
+.brand-lockup img { width: 3.2rem; height: 3.2rem; object-fit: cover; border-radius: 50%; }
 .brand-lockup small { display: block; margin-top: .2rem; font-size: .83rem; letter-spacing: .04em; }
 .header-nav { margin-inline: auto; gap: clamp(1.3rem, 2.3vw, 3.25rem); }
 .header-nav a, .header-locale button { font: 600 clamp(.92rem, 1.1vw, 1.15rem)/1.2 var(--font-display); }
@@ -57,7 +71,7 @@
   .header-row { min-height: 4.75rem; gap: 1.1rem; }
   .header-locale { margin-left: auto; }
   .header-burger { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid; }
-  .header-drawer { display: block; border-top: 1px solid var(--color-border); animation: unfold var(--duration-normal) var(--ease-smooth); }
+  .header-drawer { display: block; max-height: calc(100dvh - 4.75rem); overflow-y: auto; overscroll-behavior: contain; background: var(--color-canvas); border-top: 1px solid var(--color-border); animation: unfold var(--duration-normal) var(--ease-smooth); }
   .header-drawer nav { padding-block: 1rem 1.5rem; }
   .header-drawer nav > a:not(.btn) {
     display: flex;

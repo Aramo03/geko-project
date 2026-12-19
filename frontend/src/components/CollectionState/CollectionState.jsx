@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next'
 import { stateLabel } from './collectionState.js'
-import './collectionState.css'
 
 export default function CollectionState({ resource, empty }) {
   const { t } = useTranslation()

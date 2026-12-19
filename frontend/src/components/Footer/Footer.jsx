@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowUp, ArrowUpRight } from 'lucide-react'
+import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
 import { localizedText, useUiBlocks } from '../../lib/uiBlocks.jsx'
-import { NAV_ITEMS, fallbackLogo } from '../Header/header.js'
+import { NAV_ITEMS, SOCIAL_ICONS, fallbackLogo } from '../Header/header.js'
 import { SCHOOL_URL, returnToTop } from './footer.js'
 import './footer.css'
 
@@ -23,6 +23,12 @@ export default function Footer() {
               <span>GEKO<small>Education</small></span>
             </Link>
             <p>{description}</p>
+            {socials.length > 0 && <div className="footer-social">
+              {socials.map(({ name, url }) => {
+                const Icon = SOCIAL_ICONS[name]
+                return Icon && <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={name}><Icon aria-hidden /></a>
+              })}
+            </div>}
           </div>
           <nav aria-label={t('footer.quickLinks')}>
             <h2 className="eyebrow">{t('footer.navigation')}</h2>
@@ -30,21 +36,15 @@ export default function Footer() {
           </nav>
           <div>
             <h2 className="eyebrow">{t('footer.contactInfo')}</h2>
-            {phone && <a href={`tel:${phone.replace(/[^\d+]/g, '')}`}>{phone}</a>}
-            {email && <a href={`mailto:${email}`}>{email}</a>}
-            <p>{address}</p>
+            <p className="footer-contact"><MapPin size={18} aria-hidden /> <span>{address}</span></p>
+            {phone && <a className="footer-contact" href={`tel:${phone.replace(/[^\d+]/g, '')}`}><Phone size={18} aria-hidden /> {phone}</a>}
+            {email && <a className="footer-contact" href={`mailto:${email}`}><Mail size={18} aria-hidden /> {email}</a>}
             {map && <a href={map} target="_blank" rel="noopener noreferrer">{t('contacts.openMap')} <ArrowUpRight size={17} aria-hidden /></a>}
-          </div>
-          <div>
-            <h2 className="eyebrow">{t('footer.online')}</h2>
-            {socials.map(({ name, url }) => (
-              <a key={name} href={url} target="_blank" rel="noopener noreferrer">{name} <ArrowUpRight size={17} aria-hidden /></a>
-            ))}
-            <a href={SCHOOL_URL} target="_blank" rel="noopener noreferrer">gekoeducation.com <ArrowUpRight size={17} aria-hidden /></a>
           </div>
         </div>
         <div className="footer-base">
           <p>{t('footer.copyright')}</p>
+          <a href={SCHOOL_URL} target="_blank" rel="noopener noreferrer">gekoeducation.com <ArrowUpRight size={15} aria-hidden /></a>
           <button type="button" onClick={returnToTop} aria-label={t('footer.top')}><ArrowUp aria-hidden /></button>
         </div>
       </div>

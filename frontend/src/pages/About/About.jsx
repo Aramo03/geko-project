@@ -58,7 +58,6 @@ export default function About() {
           />
           <figcaption className="eyebrow" aria-hidden="true">
             {t('about.storyImageAlt')}
-            <span />
           </figcaption>
         </figure>
 
